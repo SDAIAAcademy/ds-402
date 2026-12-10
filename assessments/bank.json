@@ -1,0 +1,1060 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q-estimand-01",
+      "type": "single",
+      "prompt": "The head of caseworkers asks: \"Did coaching raise employment for the seekers my caseworkers chose to coach last year?\" Which summary answers him?",
+      "options": [
+        "The effect on the seekers who were offered coaching",
+        "The average effect over every registered seeker",
+        "The value of the best rule under next year's budget",
+        "The difference in employment between coached and uncoached seekers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "He asks about the seekers who were offered coaching, so the estimand is the effect on the offered (ATT), not the average over everyone.",
+      "misconceptions": [
+        "",
+        "Answers for everyone, though he asked about the seekers his team chose",
+        "Answers a forward-looking decision, not a question about last year",
+        "Reads an observed difference as the effect, ignoring how caseworkers chose"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "five-parts-of-an-estimand",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-risk-benefit-01",
+      "type": "single",
+      "prompt": "A vendor shows that Fursa's risk score predicts unemployment at six months with an AUC of 0.85 and proposes giving places to the top fifth by score. What is the main flaw?",
+      "options": [
+        "An AUC of 0.85 is too low for a public decision",
+        "It ranks need without coaching, not what coaching changes",
+        "The score was trained on old data and may have drifted",
+        "Places should be given at random to be fair"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The score predicts the outcome without coaching; the places should follow the difference coaching makes, which is a different quantity.",
+      "misconceptions": [
+        "Treats the score's accuracy as the issue; a perfect score would have the same flaw",
+        "",
+        "Names a real risk, but not the one that makes the ranking wrong",
+        "Confuses fairness of process with getting the most jobs from a budget"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "risk-is-not-benefit",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-overlap-01",
+      "type": "single",
+      "prompt": "In the logs, disabled seekers in Nijad were offered coaching in under 1% of decisions. A colleague still reports a doubly robust effect for them. What do you say?",
+      "options": [
+        "The doubly robust estimator protects the estimate, so it can stand",
+        "Trim them out and report the trimmed effect as the effect for all seekers",
+        "It rests on the outcome model's extrapolation; say so or drop it",
+        "Increase the number of folds so the group appears in every fold"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Without offered seekers like them, no weighting or matching can compare; only a model's extrapolation speaks for them.",
+      "misconceptions": [
+        "Believes double robustness repairs a lack of overlap",
+        "Trims without saying that the estimand changed",
+        "",
+        "Thinks a resampling choice can create data that were never collected"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "positivity",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-dml-01",
+      "type": "single",
+      "prompt": "Why does double machine learning use a score with residual corrections instead of averaging the difference of two outcome-model predictions?",
+      "options": [
+        "The corrections speed up the fitting of gradient boosting",
+        "The corrections remove the need for a propensity model",
+        "The corrections make the estimate unbiased even with a hidden confounder",
+        "The corrections make the estimate insensitive to small errors in the nuisance models"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The orthogonal score has zero derivative in the nuisance models at the truth, so their regularisation errors enter only to second order.",
+      "misconceptions": [
+        "Mistakes a statistical property for a computational one",
+        "Inverts the role of the corrections: they are built from the propensity model",
+        "Expects an estimator to fix information missing from the data",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "plug-in-bias",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-dml-02",
+      "type": "single",
+      "prompt": "On 40,000 logged decisions, regression adjustment with 60 controls gives 13.5 points (12.4 to 14.7) and DoubleML gives 10.8 (9.6 to 12.1). Without knowing the truth, which reasoning should guide the report?",
+      "options": [
+        "DoubleML: flexible nuisances follow nonlinear confounding",
+        "Report the average of the two as a compromise",
+        "Report the regression: its interval is narrower",
+        "Report neither: the two disagree, so the data cannot answer"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The regression assumes linear confounding; DoubleML does not, and its interval is valid under weaker assumptions.",
+      "misconceptions": [
+        "",
+        "Averages a biased and an unbiased estimator, keeping part of the bias",
+        "Treats a narrow interval as evidence of a correct model",
+        "Takes disagreement between a restrictive and a flexible model as a sign that nothing is identified"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "estimate-table",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sensitivity-01",
+      "type": "single",
+      "prompt": "On the 2027 extract the DoubleML estimate is 12.8 points with a robustness value of 8.5%. What may you tell the director?",
+      "options": [
+        "Coaching raised employment by 12.8 points, whatever is missing from the data",
+        "A hidden factor explaining under 8.5% of both cannot erase it",
+        "There is an 8.5% chance that the effect is zero",
+        "The bias from the missing column is at most 8.5 points"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The robustness value is the confounder strength, on both partial R2 scales, that would bring the estimate to zero.",
+      "misconceptions": [
+        "Reads a point estimate as robust to hidden confounding",
+        "",
+        "Reads the robustness value as a probability",
+        "Confuses the strength of a confounder with the size of the bias"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "reading-the-bound",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-learners-01",
+      "type": "single",
+      "prompt": "Four nuisance learners give DML estimates from 11.0 to 14.2 points. How should the learner for the report be chosen?",
+      "options": [
+        "By the smallest standard error",
+        "By the estimate closest to what the caseworkers expect",
+        "By out-of-fold nuisance losses, fixed before the estimates",
+        "By the median of the four estimates"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nuisance learners are judged by how well they predict, out of fold; choosing by the estimate invalidates the interval.",
+      "misconceptions": [
+        "Treats precision as accuracy",
+        "Lets the desired answer choose the method: a forking path",
+        "",
+        "Averages over learners known to be poor, keeping their bias"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "choose-by-loss",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-meta-01",
+      "type": "single",
+      "prompt": "In the X-learner on a 1:1 pilot, what is the imputed effect for a coached seeker who found work?",
+      "options": [
+        "1 minus the coached model's predicted chance for her",
+        "The difference between the two models' predictions for her",
+        "The uncoached model's predicted chance minus 1",
+        "1 minus the uncoached model's predicted chance for her"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "For a coached seeker the missing outcome is the uncoached one, so the imputed effect is her observed outcome minus the uncoached model's prediction.",
+      "misconceptions": [
+        "Uses her own arm's model, which predicts her observed outcome, not her missing one",
+        "Describes the T-learner, not the imputation step",
+        "Reverses the sign used for the coached arm",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "x-learner-steps",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-meta-02",
+      "type": "single",
+      "prompt": "A T-learner fitted with lightly regularised boosting on 1,800 seekers per arm predicts effects from minus 40 to plus 60 points. The true effects range from minus 10 to plus 30. What is the most likely cause?",
+      "options": [
+        "Each arm's model fits its own noise, which the difference adds up",
+        "Confounding between the arms in the pilot",
+        "The outcome is binary, so effects cannot be estimated",
+        "The T-learner always shrinks effects towards zero"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Two separately fitted models subtract their errors; with weak regularisation the spread of predicted effects is mostly noise.",
+      "misconceptions": [
+        "",
+        "Blames confounding in a lottery",
+        "Treats a binary outcome as a barrier rather than a source of noise",
+        "Describes the S-learner's failure, the opposite of this one"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "t-learner-noise",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-forest-01",
+      "type": "single",
+      "prompt": "The causal forest ranks distance to the office as the second driver of effect variation. A manager proposes moving coaching closer to remote seekers to raise its effect. What do you say?",
+      "options": [
+        "Agree: the forest shows distance causes smaller effects",
+        "Disagree: importance describes, a trial of the change would tell",
+        "Disagree: importance near the top is always an artefact of correlated features",
+        "Agree, if the forest's importance has a confidence interval above zero"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The effect of coaching is causal; how it varies with distance is a description, and moving the service is a different intervention.",
+      "misconceptions": [
+        "Reads a moderator as a lever that can be changed",
+        "",
+        "Overgeneralises a real caveat into a rule",
+        "Thinks statistical precision turns a description into a causal claim about a different intervention"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "importance-is-not-cause",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-validate-01",
+      "type": "single",
+      "prompt": "You want to check whether an effect model trained on the pilot's training split can be trusted. Which check is valid?",
+      "options": [
+        "Compare its predictions with the observed outcomes of the training seekers",
+        "Compute the correlation between its predictions and the risk score",
+        "Compare group effects by prediction on held-out randomised seekers",
+        "Report its R-squared on the held-out outcomes"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Individual effects are never observed, but group effects on held-out randomised data are, so groups formed by the prediction can be checked.",
+      "misconceptions": [
+        "Uses outcomes, which are not effects, and seekers the model has seen",
+        "Checks agreement with another model, not with effects",
+        "",
+        "Measures outcome prediction, not effect prediction"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "calibration-by-quintile",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-validate-02",
+      "type": "single",
+      "prompt": "On held-out seekers, estimator A has a best-linear-predictor slope of 0.9 (se 0.2) and estimator B a slope of 0.1 (se 0.2). Both have the same mean prediction. Which conclusion holds?",
+      "options": [
+        "A overstates differences by 10%",
+        "B is better calibrated because its slope is closer to zero",
+        "Both are equally useful because their averages agree",
+        "A carries real signal about effect differences; B almost none"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The slope measures how much observed differences follow predicted ones: near 1 is calibrated, near 0 is no signal.",
+      "misconceptions": [
+        "Reads a slope below 1, within one standard error, as a precise overstatement",
+        "Thinks the target slope is zero",
+        "Judges an effect model by its average, which says nothing about targeting",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "best-linear-predictor",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-qini-01",
+      "type": "single",
+      "prompt": "Why do the Qini curves of every ranking end at the same point?",
+      "options": [
+        "At 100% every ranking coaches everyone",
+        "Because every ranking was trained on the same data",
+        "Because the curves are normalised to end at 1",
+        "Because random allocation is the best any ranking can do at full budget"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "At full budget the ranking no longer matters: everyone is coached.",
+      "misconceptions": [
+        "",
+        "Confuses training data with the end point of the curve",
+        "Assumes a normalisation the Qini curve does not use",
+        "Reads the shared end point as a limit on rankings"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "qini-curves",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-uplift-01",
+      "type": "single",
+      "prompt": "Switching from ranking by risk to ranking by estimated benefit would move 84% of the places to different seekers and raise the jobs found. What is the data scientist's responsibility here?",
+      "options": [
+        "Recommend the switch: more jobs settle the question",
+        "Show who gains and loses a place, and leave priority to its owner",
+        "Recommend keeping the risk score, because changing who gets support is unfair",
+        "Average the two rankings to split the difference"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Who should be prioritised is a value choice; the analysis makes the trade-off visible and audited.",
+      "misconceptions": [
+        "Treats a value choice about who receives support as a technical result",
+        "",
+        "Decides the value question in the other direction without showing the trade-off",
+        "Mixes two rules without measuring what the mixture buys or costs"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "places-change-hands",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-logs-01",
+      "type": "single",
+      "prompt": "An agency hands you 30,000 logged decisions with the probability its tool recorded for each. Before valuing any rule, what do you check first?",
+      "options": [
+        "That the outcome model fitted on the logs has a high AUC",
+        "That the recorded probabilities lie between 0.05 and 0.95",
+        "That offered divided by recorded probability averages to 1, by office",
+        "That the offer rate equals the target budget"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With correct probabilities the weights average to 1; a group where they do not is a group whose records misdescribe the decisions.",
+      "misconceptions": [
+        "Checks the outcome model, which the recorded probabilities do not depend on",
+        "Checks a range, which says nothing about whether they describe what happened",
+        "",
+        "Compares with a plan rather than with the records"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "weights-average-to-one",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-logs-02",
+      "type": "single",
+      "prompt": "One office overrode the allocation tool for a year while the tool kept recording its own probabilities. A candidate rule targets seekers in that office's region. What do you do?",
+      "options": [
+        "Use the recorded probabilities: they are the official record",
+        "Drop the office and value the rule on the other offices only, without comment",
+        "Clip the office's weights at 20",
+        "Re-estimate that office's propensities from its covariates and say so in the report"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "When the office matters to the rule, its propensities must be modelled as on Day 1, and the report must say the records were replaced.",
+      "misconceptions": [
+        "Trusts a record the check has shown to be wrong",
+        "Drops the region the rule targets and hides the change of population",
+        "Treats wrong probabilities as a variance problem",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "exclude-or-re-estimate",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-ope-01",
+      "type": "single",
+      "prompt": "In inverse propensity valuation of a rule, a seeker whom the logs did not coach but the rule would coach contributes what?",
+      "options": [
+        "Nothing: the logs did not do what the rule would do",
+        "Her outcome, weighted by one over the probability of coaching",
+        "Her outcome plus the average effect of coaching",
+        "Her outcome with weight one"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Only decisions where the logs agree with the rule show the outcome the rule would produce; the weights let them stand in for the rest.",
+      "misconceptions": [
+        "",
+        "Uses an outcome observed without coaching as if it were under coaching",
+        "Imputes an effect the plain IPW estimator never imputes",
+        "Forgets that disagreeing decisions are dropped"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "ipw-value",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-ope-02",
+      "type": "single",
+      "prompt": "You value three rules with inverse propensity weighting and with the augmented estimator. The augmented intervals are all narrower. Why?",
+      "options": [
+        "The augmented estimator uses more data",
+        "The weighted residuals vary less than the weighted outcomes",
+        "The augmented estimator clips the weights",
+        "The augmented estimator assumes no confounding and IPW does not"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Weighting residuals rather than raw outcomes shrinks the variance, while the correction keeps the estimate consistent.",
+      "misconceptions": [
+        "Both use the same decisions",
+        "",
+        "Confuses augmentation with clipping",
+        "Both rely on the same identification; the difference is variance"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "snipw-and-augmented",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-ope-03",
+      "type": "single",
+      "prompt": "Two rules have the same estimated value, within 0.1 points: a caseworker rule on months unemployed and a top fifth ranked by a causal forest. Which choice is best defended?",
+      "options": [
+        "The forest: a model that uses more information must be better",
+        "Either, chosen by coin toss, since they are equal",
+        "The readable rule, unless a paired interval favours the other",
+        "Neither, until a larger dataset separates them"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "When the values tie, transparency, auditability and ease of use decide; a paired interval for the difference checks the tie.",
+      "misconceptions": [
+        "Ignores that the table shows no difference in value",
+        "Ignores what else separates them",
+        "",
+        "Delays a decision that the table already supports"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "value-table",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-ess-01",
+      "type": "single",
+      "prompt": "A rule would coach 3,000 seekers. The logs coached 130 of them, and their weights have an effective sample size of 60. What does this mean for the value estimate?",
+      "options": [
+        "It is fine if the logs hold 40,000 decisions in total",
+        "It is fine, because 130 coached seekers is above the usual minimum of 30",
+        "It is biased downwards by a factor of 60 over 3,000",
+        "It rests on the equivalent of about 60 decisions, so it can move a lot with a few of them"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Kish's effective sample size tells how many equally weighted decisions carry the estimate; 60 cannot speak reliably for 3,000.",
+      "misconceptions": [
+        "Looks at the whole file, not at the seekers the rule changes",
+        "Counts decisions without regard to how unequal their weights are",
+        "Treats the effective sample size as a bias correction",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "effective-sample-size",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-ess-02",
+      "type": "single",
+      "prompt": "Clipping the weights at 20 moves a rule's value from 55.9% to 54.8%; the next best rule differs by 0.8 points. What do you report?",
+      "options": [
+        "That the logs cannot rank it, with both values and the ESS",
+        "The unclipped value, since clipping adds bias",
+        "The average of the two",
+        "The clipped value, since clipping reduces variance"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "When the sensitivity to a few weights exceeds the gap between rules, the honest report is that the data cannot decide.",
+      "misconceptions": [
+        "",
+        "Hides a sensitivity that is larger than the decision margin",
+        "Invents an estimator with no justification",
+        "Treats a biased fix as the estimate"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "clipping-moves-the-answer",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-review-01",
+      "type": "single",
+      "prompt": "An analyst reports that seekers who attended four or more coaching sessions gained 27 points. Which flaw matters most?",
+      "options": [
+        "The subgroup is too small",
+        "It is defined after the lottery, so it is selected",
+        "The p-value should be corrected for multiple tests",
+        "The analyst should have used a causal forest"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Attendance exists only for coached seekers and depends on traits like motivation; the comparison mixes coaching with selection.",
+      "misconceptions": [
+        "Over 1,500 seekers: size is not the problem",
+        "",
+        "One pre-chosen comparison; the flaw is in its design",
+        "A different estimator cannot fix a subgroup defined after treatment"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "post-treatment-subgroup",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-review-02",
+      "type": "single",
+      "prompt": "A memo picks the largest of 60 subgroup effects, 49.5 points in 36 seekers, estimated on the same data used to search. What is your best estimate of its true effect without new data?",
+      "options": [
+        "49.5 points, since the p-value is 0.001",
+        "Zero, because dredged findings are always false",
+        "Much smaller: noise helped it win the search",
+        "Exactly the average effect, since all cells are equal"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Selection inflates the largest estimate; honest searches show winners shrinking by about half on fresh seekers.",
+      "misconceptions": [
+        "Ignores that the cell was chosen for being large",
+        "Overcorrects: the cell may still benefit",
+        "",
+        "Assumes no real heterogeneity"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "dredged-cell",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-review-03",
+      "type": "single",
+      "prompt": "Of 60 cells, 52 have p above 0.05. The memo says coaching \"showed no effect\" in them. What is wrong?",
+      "options": [
+        "Nothing: p above 0.05 means no effect",
+        "Those cells should be merged into one and tested again",
+        "The threshold should have been 0.10",
+        "Cells this small rarely detect a real 10-point effect"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A non-significant small cell is uninformative; its interval includes both no effect and the average effect.",
+      "misconceptions": [
+        "Reads absence of significance as evidence of absence",
+        "A remedy, not a diagnosis of what the memo got wrong",
+        "Moves the threshold instead of reading the uncertainty",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "many-cells",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-tree-01",
+      "type": "single",
+      "prompt": "Without a cost per place, an exhaustive depth-two tree offers coaching to 55% of seekers; the budget allows 20%. What do you change?",
+      "options": [
+        "Raise the cost per place until it offers at most 20%",
+        "Prune the tree to depth one",
+        "Keep the tree and offer places to the first 20% who register",
+        "Lower the threshold of every split by 20%"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A cost per place is the budget in Lagrangian form: only leaves whose summed gain beats it are offered.",
+      "misconceptions": [
+        "",
+        "Changes the shape of the rule, not how many it offers",
+        "Replaces the learned rule with arrival order",
+        "Treats thresholds as a budget dial, with no link to gains"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "budget-as-a-cost",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-tree-02",
+      "type": "single",
+      "prompt": "Treat-all has the highest value on the logs, 65.0% employed against the rule's 58.9%. A board member asks why not recommend it. What is the best answer?",
+      "options": [
+        "Treat-all is biased on the logs",
+        "It needs five times the places; per place it does worse",
+        "Treat-all harms some seekers",
+        "Treat-all cannot be audited by region"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "With one place per five seekers, the comparison that matters is jobs per place within the budget.",
+      "misconceptions": [
+        "Its estimate is fine; the issue is cost",
+        "",
+        "A real concern in general, but not why it loses here",
+        "Every rule can be audited; treat-all offers every region the same"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "rule-against-alternatives",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-fair-01",
+      "type": "single",
+      "prompt": "An agency stores each seeker's number of dependants, collected to calculate family benefits. A colleague wants the coaching rule to use it. Which role fits best, and why?",
+      "options": [
+        "Drive: it predicts who benefits",
+        "Audit: every result should be checked by number of dependants",
+        "Exclude: collected for another purpose",
+        "Drive, as long as it is transformed into a score"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Purpose limitation applies to the use of data, whatever the model gains from it; the register records the decision and its reason.",
+      "misconceptions": [
+        "Puts predictive value above the purpose the data were collected for",
+        "Possible, but does not answer whether it may decide",
+        "",
+        "Thinks a transformation changes what the data are used for"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "attribute-register",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-fair-02",
+      "type": "single",
+      "prompt": "A benefit ranking never uses region, yet offers one remote region 7% of its seekers against 23% in another. What explains this?",
+      "options": [
+        "A coding error, since region was not in the model",
+        "The region was over-represented in the pilot",
+        "Random noise in the forest",
+        "Attributes that differ by region act as proxies"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Leaving an attribute out does not remove its influence: correlated attributes act as proxies, which only an audit reveals.",
+      "misconceptions": [
+        "Assumes an attribute left out cannot be reached",
+        "Representation affects precision, not this systematic gap",
+        "A gap of this size across thousands of seekers is not noise",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "proxies",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-fair-03",
+      "type": "single",
+      "prompt": "A regional floor changes the rule's value by -0.2 points, with a paired 95% interval from -0.5 to 0.1. How do you report it?",
+      "options": [
+        "Its cost is not distinguishable from zero",
+        "The floor costs 0.2 points",
+        "The floor is free",
+        "The floor improves the rule"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The interval is the finding: the decision owner sees the range of what the constraint may cost.",
+      "misconceptions": [
+        "",
+        "Reports the point estimate as if it were certain",
+        "Reads an interval that includes zero as proof of zero",
+        "Reads a negative price as a gain without its uncertainty"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "regional-floor",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-trial-01",
+      "type": "single",
+      "prompt": "A rule and current practice disagree on 25% of seekers, and among them the rule is expected to raise employment by 6 points. What difference must a trial randomising all seekers detect?",
+      "options": [
+        "6 points",
+        "About 1.5 points",
+        "24 points",
+        "It cannot be computed without the trial"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Seekers on whom the policies agree contribute no difference, so the difference across everyone is 0.25 times 6.",
+      "misconceptions": [
+        "Ignores the seekers on whom the two policies agree",
+        "",
+        "Divides instead of multiplying by the share",
+        "The expected difference is what sizing needs, and it can be computed"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "where-policies-disagree",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-trial-02",
+      "type": "single",
+      "prompt": "An agency has 12 offices and wants to randomise whole offices so caseworkers never mix the two policies. Employment rates differ between offices (ICC about 0.04). What do you advise?",
+      "options": [
+        "Randomise offices: mixing is the bigger risk",
+        "Randomise offices, and add more seekers to compensate",
+        "Randomise seekers within offices and check compliance",
+        "Skip randomisation and compare offices before and after"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With a design effect above 100, office randomisation cannot detect the difference; seeker randomisation with a compliance check can.",
+      "misconceptions": [
+        "Ignores that 11 clusters cannot power a 1.4-point difference",
+        "More seekers per office barely helps when there are only 11 clusters",
+        "",
+        "Gives up the comparison the trial exists for"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "randomisation-unit",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-trial-03",
+      "type": "single",
+      "prompt": "Why does a trial with one interim look use O'Brien–Fleming boundaries instead of testing at 1.96 both times?",
+      "options": [
+        "Regulators require exactly two looks",
+        "O'Brien–Fleming boundaries make the trial smaller",
+        "The interim data are less accurate",
+        "Two tests at 1.96 push false positives above 5%"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Two looks give two chances to cross by luck; strict early boundaries keep the overall false-positive rate at 5%.",
+      "misconceptions": [
+        "Confuses a design choice with a rule",
+        "The boundaries slightly increase, not decrease, the sample",
+        "The data are the same kind; the issue is repeated testing",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "stopping-rule",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-trial-04",
+      "type": "single",
+      "prompt": "A seeker-level trial finds the rule raises employment by 1.5 points. A labour economist says the true gain to the region could be smaller. Why?",
+      "options": [
+        "Coached seekers may take jobs others would have found",
+        "Seekers in the rule arm may have been more motivated",
+        "The trial used intention to treat",
+        "The interim look biased the estimate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Displacement moves jobs between seekers in the same market; measuring it needs randomisation at the level of labour markets.",
+      "misconceptions": [
+        "",
+        "Randomisation balances motivation between arms",
+        "Intention to treat makes the estimate conservative for compliance, not for displacement",
+        "A pre-planned boundary keeps the test valid"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "randomisation-unit",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-summary-01",
+      "type": "single",
+      "prompt": "A rule offers places to seekers unemployed 11 to 15 months. Which group should go to caseworker review first?",
+      "options": [
+        "Seekers unemployed 13 months",
+        "Seekers at 10 or 16 months, and doubtful records",
+        "All seekers the rule offers",
+        "Seekers with the highest risk scores"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Review belongs where the rule is arbitrary (at thresholds) or blind (data it cannot see or trust).",
+      "misconceptions": [
+        "In the middle of the band, where the rule is most clearly right",
+        "",
+        "Reviewing everything removes the point of a rule",
+        "Brings back risk targeting through review"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "edge-cases",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    }
+  ]
+}
